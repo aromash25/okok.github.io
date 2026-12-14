@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customizable GitHub Pages Starter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       STYLE.CSS SECTION (Embedded for single-file preview & GitHub Pages)
+       ===================================================================== -->
+  <style>
+    /* Theme Design Tokens */
+    :root {
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.2s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --accent-soft: rgba(59, 130, 246, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      padding: 0.75rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      gap: 0.35rem;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav .nav-btn {
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      width: 100%;
+    }
+
+    /* Main View Area */
+    main {
+      flex: 1;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .view-section {
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .avatar-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .meta-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      margin-top: 2.75rem;
+    }
+
+    .section-head:first-child {
+      margin-top: 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Filter & Search Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      min-width: 230px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.52rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .project-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .project-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-top: 0.85rem;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .project-link {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* About & Contact Layouts */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .skill-chip {
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .timeline-item {
+      padding-left: 1rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .timeline-period {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Form */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .feedback-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback-banner.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    [data-theme="dark"] .feedback-banner.success {
+      color: #34d399;
+    }
+
+    .feedback-banner.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    [data-theme="dark"] .feedback-banner.error {
+      color: #f87171;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .social-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .hero, .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 1.65rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       INDEX.HTML STRUCTURE (Rendered dynamically via APP.JS)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-badge" id="headerBadge">JD</span>
+        <span id="headerBrandName">Alex Rivera</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-nav="home">Home</button>
+        <button class="nav-btn" data-nav="projects">Projects</button>
+        <button class="nav-btn" data-nav="about">About</button>
+        <button class="nav-btn" data-nav="contact">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark theme" title="Toggle Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <button class="nav-btn active" data-nav="home">Home</button>
+      <button class="nav-btn" data-nav="projects">Projects</button>
+      <button class="nav-btn" data-nav="about">About</button>
+      <button class="nav-btn" data-nav="contact">Contact</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="appMount" role="region" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCopy">© 2026 Alex Rivera. Built for GitHub Pages.</p>
+      <p id="footerLocation">Lalitpur, Nepal</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APP.JS SECTION (Central Configuration + Dynamic Routing + Interactivity)
+       ===================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * 1. CENTRAL SITE CONFIGURATION (EDIT THIS OBJECT TO CUSTOMIZE YOUR SITE)
+     * ========================================================================
+     */
+    const SITE_CONFIG = {
+      name: "Alex Rivera",
+      initials: "AR",
+      // Optional image URL; if empty or broken, initials fallback is shown automatically
+      avatarUrl: "",
+      role: "Frontend Engineer & Open-Source Builder",
+      availability: "Open to interesting collaborations",
+      location: "Lalitpur, Nepal",
+      email: "hello@example.com",
+      accentColor: "#2563eb", // Try "#0d9488", "#7c3aed", "#e11d48", or "#d97706"
+      defaultTheme: "light",  // "light" | "dark"
+      bio: "I craft clean, fast, and accessible web interfaces using modern JavaScript, CSS, and static-first architectures. Everything on this page is driven by a single configuration object so you can fork, edit, and publish on GitHub Pages in minutes.",
+      highlights: [
+        { label: "Focus", value: "Web & UI" },
+        { label: "Hosting", value: "GitHub Pages" },
+        { label: "Stack", value: "HTML / CSS / JS" }
+      ],
+      skills: [
+        "JavaScript (ES2024+)",
+        "HTML5 & Semantic Web",
+        "Modern CSS & Responsive Design",
+        "Git & GitHub Actions",
+        "Accessibility (WCAG)",
+        "Performance Optimization",
+        "REST & JSON APIs",
+        "Technical Writing"
+      ],
+      experience: [
+        {
+          period: "2024 – Present",
+          role: "Senior Frontend Developer",
+          org: "Independent & Open Source"
+        },
+        {
+          period: "2022 – 2024",
+          role: "UI Engineer",
+          org: "Studio Cloudcraft"
+        },
+        {
+          period: "2020 – 2022",
+          role: "Web Developer",
+          org: "PixelForge Labs"
+        }
+      ],
+      socials: [
+        { label: "GitHub", handle: "@alexrivera-dev", url: "https://github.com" },
+        { label: "LinkedIn", handle: "in/alexrivera", url: "https://linkedin.com" },
+        { label: "X / Twitter", handle: "@alexrivera_ui", url: "https://x.com" }
+      ],
+      projects: [
+        {
+          id: "gh-pages-starter",
+          title: "Zero-Build GitHub Pages Starter",
+          category: "Template",
+          description: "A lightweight, dependency-free portfolio template with hash/state routing, theme tokens, and instant search.",
+          tags: ["HTML", "CSS", "Vanilla JS"],
+          demoUrl: "#projects",
+          repoUrl: "https://github.com",
+          featured: true
+        },
+        {
+          id: "css-token-studio",
+          title: "Accessible Color Token Checker",
+          category: "Tool",
+          description: "Interactive contrast calculator that verifies surface and text color pairs against WCAG AA and AAA thresholds.",
+          tags: ["Color", "Accessibility", "JS"],
+          demoUrl: "#projects",
+          repoUrl: "https://github.com",
+          featured: true
+        },
+        {
+          id: "markdown-note-pad",
+          title: "Local-First Markdown Scratchpad",
+          category: "Web App",
+          description: "Fast browser scratchpad with automatic local storage persistence, word counts, and clean export options.",
+          tags: ["LocalStorage", "Markdown", "UI"],
+          demoUrl: "#projects",
+          repoUrl: "https://github.com",
+          featured: true
+        },
+        {
+          id: "json-schema-viewer",
+          title: "JSON Config Validator",
+          category: "Tool",
+          description: "Client-side JSON formatter and schema checker built for developers managing static site configurations.",
+          tags: ["JSON", "Developer Tools", "JS"],
+          demoUrl: "#projects",
+          repoUrl: "https://github.com",
+          featured: false
+        },
+        {
+          id: "responsive-grid-lab",
+          title: "Fluid Layout & Grid Playground",
+          category: "Experiment",
+          description: "Visual playground exploring CSS subgrid, clamp() typography, and container queries across viewports.",
+          tags: ["CSS Grid", "Responsive", "Design"],
+          demoUrl: "#projects",
+          repoUrl: "https://github.com",
+          featured: false
+        }
+      ]
+    };
+
+    /**
+     * ========================================================================
+     * 2. APPLICATION STATE & HELPER UTILITIES
+     * ========================================================================
+     */
+    const VALID_ROUTES = ["home", "projects", "about", "contact"];
+    const THEME_STORAGE_KEY = "gh_pages_starter_theme";
+
+    const state = {
+      route: "home",
+      theme: SITE_CONFIG.defaultTheme,
+      selectedCategory: "All",
+      searchQuery: ""
+    };
+
+    /**
+     * Escapes HTML special characters to prevent XSS when rendering dynamic text.
+     */
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Darkens or lightens a hex color by a percentage for hover states.
+     */
+    function shadeHexColor(hex, percent) {
+      try {
+        const clean = hex.replace("#", "");
+        if (clean.length !== 6) return hex;
+        const num = parseInt(clean, 16);
+        const amt = Math.round(2.55 * percent);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amt));
+        const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amt));
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      } catch {
+        return hex;
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 3. THEME & BRANDING INITIALIZATION
+     * ========================================================================
+     */
+    function applyTheme(theme) {
+      state.theme = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+      } catch {
+        // Ignore storage restrictions in sandboxed environments
+      }
+      const themeIcon = document.getElementById("themeIcon");
+      if (themeIcon) {
+        themeIcon.textContent = state.theme === "dark" ? "☀️" : "🌙";
+      }
+    }
+
+    function applyConfigBranding() {
+      const root = document.documentElement;
+      const accent = SITE_CONFIG.accentColor || "#2563eb";
+      root.style.setProperty("--accent", accent);
+      root.style.setProperty("--accent-hover", shadeHexColor(accent, -12));
+
+      document.title = `${SITE_CONFIG.name} — ${SITE_CONFIG.role}`;
+
+      const badgeEl = document.getElementById("headerBadge");
+      const brandNameEl = document.getElementById("headerBrandName");
+      const footerCopyEl = document.getElementById("footerCopy");
+      const footerLocEl = document.getElementById("footerLocation");
+
+      if (badgeEl) badgeEl.textContent = SITE_CONFIG.initials || "GP";
+      if (brandNameEl) brandNameEl.textContent = SITE_CONFIG.name || "Portfolio";
+      if (footerCopyEl) {
+        const year = new Date().getFullYear();
+        footerCopyEl.textContent = `© ${year} ${SITE_CONFIG.name}. Customizable GitHub Pages Starter.`;
+      }
+      if (footerLocEl) {
+        footerLocEl.textContent = SITE_CONFIG.location || "";
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 4. DYNAMIC PAGE VIEW RENDERERS
+     * ========================================================================
+     */
+    function renderAvatarMarkup() {
+      const initials = escapeHTML(SITE_CONFIG.initials || "AR");
+      const alt = escapeHTML(`${SITE_CONFIG.name} avatar`);
+      if (SITE_CONFIG.avatarUrl && SITE_CONFIG.avatarUrl.trim() !== "") {
+        return `
+          <div class="avatar-box">
+            <img
+              src="${escapeHTML(SITE_CONFIG.avatarUrl)}"
+              alt="${alt}"
+              onerror="this.parentElement.innerHTML='${initials}';"
+            />
+          </div>
+        `;
+      }
+      return `<div class="avatar-box" aria-label="${alt}">${initials}</div>`;
+    }
+
+    function renderProjectCard(project) {
+      const tagsHtml = (project.tags || [])
+        .map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`)
+        .join("");
+
+      return `
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category">${escapeHTML(project.category || "Project")}</span>
+            </div>
+            <h3 class="project-title">${escapeHTML(project.title)}</h3>
+            <p class="project-desc">${escapeHTML(project.description)}</p>
+            <div class="tags-list">${tagsHtml}</div>
+          </div>
+          <div class="project-links">
+            ${
+              project.repoUrl
+                ? `<a class="project-link" href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noopener noreferrer">Source Code ↗</a>`
+                : ""
+            }
+            ${
+              project.demoUrl && project.demoUrl !== "#projects"
+                ? `<a class="project-link" href="${escapeHTML(project.demoUrl)}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>`
+                : `<button type="button" class="project-link" style="background:none;border:none;cursor:pointer;font:inherit;" data-nav="projects">Explore ↗</button>`
+            }
+          </div>
+        </article>
+      `;
+    }
+
+    function getFilteredProjects() {
+      const query = state.searchQuery.trim().toLowerCase();
+      return (SITE_CONFIG.projects || []).filter((project) => {
+        const matchesCategory =
+          state.selectedCategory === "All" ||
+          project.category === state.selectedCategory;
+
+        const searchableText = [
+          project.title,
+          project.description,
+          project.category,
+          ...(project.tags || [])
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const matchesQuery = !query || searchableText.includes(query);
+        return matchesCategory && matchesQuery;
+      });
+    }
+
+    function renderHomeView() {
+      const featured = (SITE_CONFIG.projects || []).filter((p) => p.featured).slice(0, 3);
+      const cardsToShow = featured.length > 0 ? featured : (SITE_CONFIG.projects || []).slice(0, 3);
+
+      const metaHtml = (SITE_CONFIG.highlights || [])
+        .map(
+          (item) => `
+            <div class="meta-item">
+              <span>${escapeHTML(item.label)}</span>
+              <strong>${escapeHTML(item.value)}</strong>
+            </div>
+          `
+        )
+        .join("");
+
+      return `
+        <section class="view-section">
+          <div class="hero">
+            <div>
+              <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>${escapeHTML(SITE_CONFIG.availability || "Available")}</span>
+              </div>
+              <h1 class="hero-title">${escapeHTML(SITE_CONFIG.name)}</h1>
+              <p class="hero-role">${escapeHTML(SITE_CONFIG.role)}</p>
+              <p class="hero-bio">${escapeHTML(SITE_CONFIG.bio)}</p>
+              <div class="btn-row">
+                <button class="btn btn-primary" data-nav="projects">View Projects</button>
+                <button class="btn btn-secondary" data-nav="contact">Get in Touch</button>
+              </div>
+            </div>
+
+            <aside class="hero-card">
+              ${renderAvatarMarkup()}
+              <div>
+                <div style="font-weight:700;font-size:1.05rem;">${escapeHTML(SITE_CONFIG.name)}</div>
+                <div style="font-size:0.86rem;color:var(--text-muted);">${escapeHTML(SITE_CONFIG.location)}</div>
+              </div>
+              <div class="meta-list">${metaHtml}</div>
+            </aside>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Featured Projects</h2>
+              <p class="section-subtitle">Highlights loaded dynamically from your configuration data.</p>
+            </div>
+            <button class="btn btn-secondary" data-nav="projects">All Projects →</button>
+          </div>
+
+          <div class="projects-grid">
+            ${cardsToShow.map(renderProjectCard).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProjectsView() {
+      const categories = ["All", ...new Set((SITE_CONFIG.projects || []).map((p) => p.category).filter(Boolean))];
+      const filtered = getFilteredProjects();
+
+      const pillsHtml = categories
+        .map((cat) => {
+          const activeClass = state.selectedCategory === cat ? "active" : "";
+          return `<button type="button" class="filter-pill ${activeClass}" data-category="${escapeHTML(cat)}">${escapeHTML(cat)}</button>`;
+        })
+        .join("");
+
+      const gridContent =
+        filtered.length > 0
+          ? filtered.map(renderProjectCard).join("")
+          : `
+            <div class="empty-state">
+              <p style="font-weight:600;margin-bottom:0.35rem;">No matching projects found</p>
+              <p style="font-size:0.9rem;margin-bottom:1rem;">Try clearing your search filter or switching categories.</p>
+              <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          `;
+
+      return `
+        <section class="view-section">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Projects</h1>
+              <p class="section-subtitle">Filter by category or search across titles, tags, and descriptions.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="filter-pills" role="group" aria-label="Filter projects by category">
+              ${pillsHtml}
+            </div>
+            <div class="search-input-wrap">
+              <input
+                type="search"
+                id="projectSearchInput"
+                class="search-input"
+                placeholder="Search projects..."
+                value="${escapeHTML(state.searchQuery)}"
+                aria-label="Search projects"
+              />
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projectsGridMount">
+            ${gridContent}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutView() {
+      const skillsHtml = (SITE_CONFIG.skills || [])
+        .map((skill) => `<span class="skill-chip">${escapeHTML(skill)}</span>`)
+        .join("");
+
+      const timelineHtml = (SITE_CONFIG.experience || [])
+        .map(
+          (item) => `
+            <div class="timeline-item">
+              <div class="timeline-period">${escapeHTML(item.period)}</div>
+              <div class="timeline-role">${escapeHTML(item.role)}</div>
+              <div class="timeline-org">${escapeHTML(item.org)}</div>
+            </div>
+          `
+        )
+        .join("");
+
+      return `
+        <section class="view-section">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">About ${escapeHTML(SITE_CONFIG.name)}</h1>
+              <p class="section-subtitle">${escapeHTML(SITE_CONFIG.role)} · ${escapeHTML(SITE_CONFIG.location)}</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:0.75rem;">Bio & How This Works</h2>
+              <p style="color:var(--text-muted);margin-bottom:1rem;">${escapeHTML(SITE_CONFIG.bio)}</p>
+              <p style="color:var(--text-muted);font-size:0.92rem;">
+                To customize your site on GitHub Pages, simply update <code>SITE_CONFIG</code> at the top of the script with your name, bio, skills, links, and project entries.
+              </p>
+
+              <h3 style="font-size:1rem;font-weight:700;margin-top:1.5rem;">Core Skills</h3>
+              <div class="skills-grid">${skillsHtml}</div>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.15rem;font-weight:700;">Experience & Milestones</h2>
+              <div class="timeline">${timelineHtml}</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactView() {
+      const socialsHtml = (SITE_CONFIG.socials || [])
+        .map(
+          (s) => `
+            <a class="social-item" href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">
+              <span>${escapeHTML(s.label)}</span>
+              <span style="color:var(--text-muted);font-weight:500;">${escapeHTML(s.handle)} ↗</span>
+            </a>
+          `
+        )
+        .join("");
+
+      return `
+        <section class="view-section">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Contact</h1>
+              <p class="section-subtitle">Send a quick note or connect via profiles below.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <form id="contactForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="senderName">Your Name</label>
+                  <input class="form-control" id="senderName" name="name" type="text" placeholder="Jordan Taylor" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="senderEmail">Your Email</label>
+                  <input class="form-control" id="senderEmail" name="email" type="email" placeholder="jordan@example.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="senderMessage">Message</label>
+                  <textarea class="form-control" id="senderMessage" name="message" placeholder="Tell me about your project or idea..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+
+                <div id="contactFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size:1.15rem;font-weight:700;margin-bottom:0.5rem;">Direct & Social</h2>
+              <p style="color:var(--text-muted);font-size:0.92rem;">
+                Direct email: <strong style="color:var(--text);">${escapeHTML(SITE_CONFIG.email)}</strong>
+              </p>
+              <div class="social-links">${socialsHtml}</div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * ========================================================================
+     * 5. ROUTING & EVENT BINDING
+     * ========================================================================
+     */
+    function updateActiveNavButtons(route) {
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        if (el.tagName === "BUTTON") {
+          el.classList.toggle("active", el.getAttribute("data-nav") === route);
+        }
+      });
+    }
+
+    function navigateTo(route, updateHash = true) {
+      const targetRoute = VALID_ROUTES.includes(route) ? route : "home";
+      state.route = targetRoute;
+
+      if (updateHash) {
+        const nextHash = `#${targetRoute}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, "", nextHash);
+        }
+      }
+
+      const mount = document.getElementById("appMount");
+      if (!mount) return;
+
+      try {
+        if (targetRoute === "home") mount.innerHTML = renderHomeView();
+        else if (targetRoute === "projects") mount.innerHTML = renderProjectsView();
+        else if (targetRoute === "about") mount.innerHTML = renderAboutView();
+        else if (targetRoute === "contact") mount.innerHTML = renderContactView();
+      } catch (err) {
+        mount.innerHTML = `<div class="empty-state">Unable to render view: ${escapeHTML(err.message)}</div>`;
+      }
+
+      updateActiveNavButtons(targetRoute);
+      bindDynamicViewListeners();
+
+      const mobileNav = document.getElementById("mobileNav");
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      if (mobileNav && mobileNav.classList.contains("open")) {
+        mobileNav.classList.remove("open");
+        if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function bindDynamicViewListeners() {
+      // Category filter pills
+      document.querySelectorAll("[data-category]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCategory = btn.getAttribute("data-category") || "All";
+          navigateTo("projects", false);
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById("projectSearchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          state.searchQuery = e.target.value || "";
+          const gridMount = document.getElementById("projectsGridMount");
+          if (gridMount) {
+            const filtered = getFilteredProjects();
+            gridMount.innerHTML =
+              filtered.length > 0
+                ? filtered.map(renderProjectCard).join("")
+                : `
+                  <div class="empty-state">
+                    <p style="font-weight:600;margin-bottom:0.35rem;">No matching projects found</p>
+                    <p style="font-size:0.9rem;margin-bottom:1rem;">Try clearing your search filter or switching categories.</p>
+                    <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+                  </div>
+                `;
+            bindResetButton();
+          }
+        });
+      }
+
+      bindResetButton();
+
+      // Contact form submission with validation & feedback banner
+      const form = document.getElementById("contactForm");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = (document.getElementById("senderName")?.value || "").trim();
+          const email = (document.getElementById("senderEmail")?.value || "").trim();
+          const message = (document.getElementById("senderMessage")?.value || "").trim();
+          const feedback = document.getElementById("contactFeedback");
+
+          if (!feedback) return;
+
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          if (!name || !emailValid || !message) {
+            feedback.className = "feedback-banner error";
+            feedback.textContent = "Please enter your name, a valid email address, and a message.";
+            return;
+          }
+
+          feedback.className = "feedback-banner success";
+          feedback.textContent = `Thanks, ${name}! Your message has been prepared for ${SITE_CONFIG.email} (demo mode — connect Formspree or Web3Forms for live email delivery).`;
+          form.reset();
+        });
+      }
+    }
+
+    function bindResetButton() {
+      const resetBtn = document.getElementById("resetFiltersBtn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.selectedCategory = "All";
+          state.searchQuery = "";
+          navigateTo("projects", false);
+        });
+      }
+    }
+
+    function initApp() {
+      applyConfigBranding();
+
+      let savedTheme = SITE_CONFIG.defaultTheme;
+      try {
+        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored === "light" || stored === "dark") {
+          savedTheme = stored;
+        }
+      } catch {
+        // Fallback to config theme
+      }
+      applyTheme(savedTheme);
+
+      // Theme toggle button
+      const themeBtn = document.getElementById("themeToggleBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          applyTheme(state.theme === "dark" ? "light" : "dark");
+        });
+      }
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener("click", () => {
+          const isOpen = mobileNav.classList.toggle("open");
+          mobileBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      // Delegated navigation clicks for [data-nav] elements
+      document.addEventListener("click", (e) => {
+        const navTrigger = e.target.closest("[data-nav]");
+        if (navTrigger) {
+          e.preventDefault();
+          const target = navTrigger.getAttribute("data-nav");
+          navigateTo(target, true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      // Hash change support for browser back/forward buttons
+      window.addEventListener("hashchange", () => {
+        const hashRoute = window.location.hash.replace(/^#/, "").toLowerCase();
+        navigateTo(hashRoute || "home", false);
+      });
+
+      const initialHash = window.location.hash.replace(/^#/, "").toLowerCase();
+      navigateTo(initialHash || "home", false);
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
